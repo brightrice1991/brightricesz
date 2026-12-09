@@ -88,7 +88,7 @@ footer { padding:35px 0; background:#101923; color:rgba(255,255,255,.5); font-si
   radial-gradient(ellipse at 78% 40%, rgba(176,159,129,.20), transparent 30%),
   linear-gradient(120deg, #101923 0%, #172832 54%, #283b3c 100%); }
 .page-hero:before { content:""; position:absolute; inset:0; opacity:.28; background-image: radial-gradient(1px 1px at 14% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 82% 62%,#fff 99%,transparent); }
-.page-hero-inner { position:relative; z-index:1; padding:170px 0 70px; width:100%; }
+.page-hero-inner { position:relative; z-index:1; padding:170px 0 70px; }
 .page-hero .eyebrow { color:#d5c19c; }
 .page-hero h1 { margin:18px 0 16px; font:400 clamp(36px,5vw,58px)/1.25 var(--serif); letter-spacing:.04em; }
 .page-hero .lead { max-width:640px; color:rgba(246,241,232,.72); font-size:15px; line-height:2; }
