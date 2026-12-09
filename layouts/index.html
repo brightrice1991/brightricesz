@@ -1,42 +1,222 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ .Site.Title }}</title>
-    <meta name="description" content="{{ .Site.Params.description }}">
-    <style>
-        body {
-            max-width: 900px;
-            margin: 100px auto;
-            padding: 30px;
-            background: #f7f5ef;
-            color: #39443b;
-            font-family: "Microsoft YaHei", sans-serif;
-            line-height: 2;
-        }
-        h1 { font-size: 42px; font-weight: 400; }
-        h2 { color: #718575; font-weight: 400; }
-        nav { margin-top: 50px; }
-        nav a {
-            margin-right: 25px;
-            color: #718575;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="BRIGHTRICE｜一个关于意识、智能、音乐与宇宙的个人研究空间。">
+  <title>BRIGHTRICE — 在未知中，保持好奇</title>
+  <style>
+    :root {
+      --ink: #17232b;
+      --muted: #68777b;
+      --paper: #f5f3ed;
+      --cream: #e9e5d9;
+      --gold: #c9a979;
+      --sage: #a8b8a8;
+      --night: #101923;
+      --line: rgba(23,35,43,.13);
+      --serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+      --sans: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; color: #f4f0e7; }
+    .nav { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .brand { font-family: var(--serif); font-size: 20px; letter-spacing: .19em; font-weight: 600; }
+    .brand small { display: block; margin-top: -4px; font: 9px var(--sans); letter-spacing: .27em; opacity: .62; }
+    .navlinks { display: flex; gap: 30px; font-size: 12px; letter-spacing: .12em; color: rgba(255,255,255,.76); }
+    .navlinks a:hover { color: #fff; }
+    .hero { min-height: 760px; display: flex; align-items: center; position: relative; overflow: hidden; color: #f6f1e8; background:
+      radial-gradient(ellipse at 73% 45%, rgba(176,159,129,.24), transparent 28%),
+      radial-gradient(ellipse at 76% 54%, rgba(99,129,129,.22), transparent 42%),
+      linear-gradient(120deg, #101923 0%, #172832 54%, #283b3c 100%); }
+    .hero:before { content:""; position:absolute; inset:0; opacity:.34; background-image: radial-gradient(1px 1px at 12% 24%,#fff 99%,transparent),radial-gradient(1px 1px at 28% 68%,#fff 99%,transparent),radial-gradient(2px 2px at 78% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 55% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 38%,#fff 99%,transparent); }
+    .orb { position:absolute; width:min(52vw,650px); aspect-ratio:1; right:3%; top:48%; transform:translateY(-43%); border-radius:50%; border:1px solid rgba(222,205,169,.34); box-shadow: 0 0 90px rgba(198,177,137,.08), inset 0 0 80px rgba(198,177,137,.06); }
+    .orb:before,.orb:after { content:""; position:absolute; inset:9%; border:1px solid rgba(222,205,169,.2); border-radius:50%; transform:rotate(31deg) scaleX(.48); }
+    .orb:after { transform:rotate(-31deg) scaleX(.48); }
+    .orb-core { position:absolute; inset:25%; border-radius:50%; background:radial-gradient(circle at 35% 32%,rgba(239,224,191,.8),rgba(171,161,135,.18) 27%,rgba(113,139,136,.08) 56%,transparent 72%); filter:blur(2px); }
+    .hero-inner { position:relative; z-index:1; padding:145px 0 110px; }
+    .eyebrow { font-size:11px; letter-spacing:.28em; color:#d5c19c; text-transform:uppercase; }
+    h1 { margin:25px 0 20px; max-width:650px; font: 400 clamp(43px,6.3vw,78px)/1.24 var(--serif); letter-spacing:.035em; }
+    h1 em { color:#d9c29b; font-style:normal; }
+    .hero-copy { max-width:470px; color:rgba(246,241,232,.72); font-size:15px; line-height:2.1; }
+    .hero-actions { display:flex; gap:22px; align-items:center; margin-top:38px; font-size:12px; letter-spacing:.12em; }
+    .primary-link { padding:13px 22px; border:1px solid rgba(218,196,157,.7); color:#ead8b7; transition:.25s; }
+    .primary-link:hover { background:#d9c29b; color:#17232b; }
+    .text-link { color:rgba(255,255,255,.7); }
+    .scroll-note { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.42); font-size:9px; letter-spacing:.3em; }
+    section { padding:110px 0; }
+    .section-kicker { color:#9a815d; font-size:10px; letter-spacing:.25em; text-transform:uppercase; }
+    .section-title { margin:13px 0 18px; font:400 clamp(30px,4vw,43px)/1.4 var(--serif); letter-spacing:.025em; }
+    .section-intro { max-width:620px; color:var(--muted); font-size:14px; line-height:2; }
+    .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .quote { padding:38px 42px; border-left:1px solid var(--gold); background:rgba(255,255,255,.42); }
+    .quote p { margin:0; font: 22px/1.9 var(--serif); color:#39484a; }
+    .quote span { display:block; margin-top:18px; color:#8b918a; font-size:10px; letter-spacing:.2em; }
+    .research { background:#ebe9e1; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:48px; }
+    .research-card { min-height:260px; padding:27px 23px; border:1px solid rgba(23,35,43,.12); background:rgba(255,255,255,.24); transition:.25s; }
+    .research-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.65); }
+    .card-no { color:#a68e68; font:italic 14px var(--serif); }
+    .card-symbol { display:block; margin:22px 0 14px; color:#8e9f91; font:30px var(--serif); }
+    .research-card h3 { margin:0 0 10px; font:400 19px var(--serif); }
+    .research-card p { margin:0; color:#748080; font-size:12px; line-height:1.9; }
+    .now-grid { display:grid; grid-template-columns: .8fr 1.2fr; gap:75px; margin-top:45px; align-items:start; }
+    .now-aside { color:var(--muted); font-size:13px; line-height:2; }
+    .topic-list { border-top:1px solid var(--line); }
+    .topic { display:grid; grid-template-columns:95px 1fr; gap:20px; padding:23px 0; border-bottom:1px solid var(--line); }
+    .topic small { color:#a18a68; font-size:10px; letter-spacing:.12em; padding-top:5px; }
+    .topic h3 { margin:0 0 6px; font:400 19px var(--serif); }
+    .topic p { margin:0; color:var(--muted); font-size:12px; }
+    .creative { background:#17262d; color:#f3eee4; }
+    .creative .section-kicker { color:#c7ae83; }
+    .creative .section-intro { color:rgba(243,238,228,.62); }
+    .creative-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:45px; }
+    .creative-card { min-height:220px; padding:27px; border:1px solid rgba(255,255,255,.16); background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015)); }
+    .creative-card .mini { color:#c7ae83; font-size:10px; letter-spacing:.2em; }
+    .creative-card h3 { margin:34px 0 10px; font:400 23px var(--serif); }
+    .creative-card p { color:rgba(243,238,228,.58); font-size:12px; line-height:1.9; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-mark { width:100%; aspect-ratio:1.15; display:grid; place-items:center; background:radial-gradient(circle at 50% 50%,#e5ddca 0,#d8d9cb 28%,#c6d0c4 48%,#e9e5d9 70%); position:relative; overflow:hidden; }
+    .about-mark:before,.about-mark:after { content:""; position:absolute; width:65%; aspect-ratio:1; border:1px solid rgba(65,84,78,.32); border-radius:50%; transform:scaleX(.48) rotate(45deg); }
+    .about-mark:after { transform:scaleX(.48) rotate(-45deg); }
+    .about-mark span { z-index:1; font:italic 42px var(--serif); color:#40544d; letter-spacing:.08em; }
+    .about-copy { color:var(--muted); font-size:13px; line-height:2.15; }
+    .about-copy strong { color:#39494a; font-weight:500; }
+    .about-links { display:flex; gap:24px; flex-wrap:wrap; margin-top:28px; font-size:11px; letter-spacing:.12em; color:#8b7658; }
+    footer { padding:35px 0; background:#101923; color:rgba(255,255,255,.5); font-size:10px; letter-spacing:.1em; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; }
+    @media(max-width:800px) {
+      .navlinks { gap:13px; font-size:10px; }
+      .hero { min-height:690px; }
+      .orb { width:80vw; right:-30%; top:55%; opacity:.65; }
+      .intro-grid,.now-grid,.about-grid { grid-template-columns:1fr; gap:35px; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .creative-grid { grid-template-columns:1fr; }
+      section { padding:78px 0; }
+    }
+    @media(max-width:480px) {
+      .wrap { width:calc(100% - 36px); }
+      .nav { height:72px; }
+      .navlinks { gap:10px; }
+      .navlinks a:nth-child(3) { display:none; }
+      .brand { font-size:17px; }
+      .hero-inner { padding-top:130px; }
+      .hero-copy { font-size:13px; }
+      .cards { grid-template-columns:1fr 1fr; gap:9px; }
+      .research-card { padding:20px 16px; min-height:245px; }
+      .topic { grid-template-columns:68px 1fr; gap:12px; }
+      .quote { padding:27px 25px; }
+      .quote p { font-size:18px; }
+      .footer-inner { flex-direction:column; }
+    }
+  </style>
 </head>
 <body>
-    <h1>你好，我是大米。</h1>
-    <h2>保持好奇，持续探索。</h2>
-    <p>这里是我的个人研究与创作空间。</p>
-    <p>关于技术、人工智能、音乐、知识，以及那些尚未得到答案的问题。</p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">BRIGHTRICE<small>A PERSONAL RESEARCH SPACE</small></a>
+      <nav class="navlinks" aria-label="主导航">
+        <a href="#research">研究方向</a><a href="#now">正在探索</a><a href="#creation">创作</a><a href="#about">关于</a>
+      </nav>
+    </div>
+  </header>
 
-    <nav>
-        <a href="/">首页</a>
-        <a href="/knowledge/">知识库</a>
-        <a href="/projects/">项目</a>
-        <a href="/music/">音乐</a>
-        <a href="/about/">关于</a>
-    </nav>
+  <main>
+    <section class="hero">
+      <div class="orb"><div class="orb-core"></div></div>
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Curiosity is a way of being</div>
+        <h1>在未知中，<br><em>保持好奇。</em></h1>
+        <p class="hero-copy">从意识到智能，从古老思想到现代科学，从音乐的振动到宇宙的秩序。<br>在不同知识之间寻找连接，也允许问题暂时没有答案。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#research">进入研究空间　↗</a>
+          <a class="text-link" href="#about">认识大米</a>
+        </div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE　⌄</div>
+    </section>
+
+    <section>
+      <div class="wrap intro-grid">
+        <div>
+          <div class="section-kicker">A small introduction</div>
+          <h2 class="section-title">世界很大，<br>值得用一生慢慢理解。</h2>
+          <p class="section-intro">这里是大米的个人研究与创作空间。我关心意识如何形成，智能如何涌现，人如何理解自己，以及那些看似遥远的知识，是否存在尚未被看见的联系。</p>
+        </div>
+        <div class="quote">
+          <p>“重要的也许不只是我们知道什么，而是我们如何提出问题，以及愿意带着问题走多远。”</p>
+          <span>NOTES ON CURIOSITY · BRIGHTRICE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="research" id="research">
+      <div class="wrap">
+        <div class="section-kicker">Fields of exploration</div>
+        <h2 class="section-title">研究方向</h2>
+        <p class="section-intro">不是学科的边界，而是几扇观察世界的窗口。它们彼此独立，也可能在某个问题上相遇。</p>
+        <div class="cards">
+          <article class="research-card"><span class="card-no">01 / MIND</span><span class="card-symbol">◌</span><h3>意识与认知</h3><p>意识、无意识、记忆、梦境，以及我们如何经验这个世界。</p></article>
+          <article class="research-card"><span class="card-no">02 / EASTERN THOUGHT</span><span class="card-symbol">☯</span><h3>东方思想与象数</h3><p>易学、八字、紫微斗数与荣格思想，作为理解经验的不同模型。</p></article>
+          <article class="research-card"><span class="card-no">03 / INTELLIGENCE</span><span class="card-symbol">⌘</span><h3>人工智能</h3><p>从算法与涌现，到人机协作，观察智能本身正在打开的未知。</p></article>
+          <article class="research-card"><span class="card-no">04 / SOUND</span><span class="card-symbol">〰</span><h3>音乐与振动</h3><p>声音、频率、和声与情绪。用音乐感受那些难以言说的结构。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="now">
+      <div class="wrap">
+        <div class="section-kicker">Currently thinking about</div>
+        <h2 class="section-title">最近正在探索</h2>
+        <div class="now-grid">
+          <p class="now-aside">研究不是为了快速得出结论，而是让一个问题在阅读、实验、创作与生活中慢慢展开。这里记录正在发生的思考，内容会持续更新。</p>
+          <div class="topic-list">
+            <article class="topic"><small>阅读 / 01</small><div><h3>《哥德尔、艾舍尔、巴赫》</h3><p>自指、递归、形式系统与意识之间，是否存在某种深层的结构相似性？</p></div></article>
+            <article class="topic"><small>思考 / 02</small><div><h3>荣格、无意识与人工智能</h3><p>当我们研究人类心灵与机器智能，是否正在触碰两种不同的未知？</p></div></article>
+            <article class="topic"><small>观察 / 03</small><div><h3>梦境、直觉与概率</h3><p>记录发生在前的梦，也记录没有对应的梦；让观察先于解释。</p></div></article>
+            <article class="topic"><small>问题 / 04</small><div><h3>频率、音乐与意识体验</h3><p>声音如何影响感受？音乐中的秩序，能否帮助我们理解复杂体验？</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="creative" id="creation">
+      <div class="wrap">
+        <div class="section-kicker">Creative archive</div>
+        <h2 class="section-title">思考，也需要表达。</h2>
+        <p class="section-intro">有些问题适合写下来，有些适合做成声音，还有些只适合先安静地记录。</p>
+        <div class="creative-grid">
+          <article class="creative-card"><div class="mini">MUSIC / 音乐</div><h3>让思想拥有声音</h3><p>原创音乐、配器实验与声音片段。音乐是另一种思考方式。</p></article>
+          <article class="creative-card"><div class="mini">ESSAYS / 随笔</div><h3>把问题写下来</h3><p>阅读札记、跨学科联想，以及那些暂时没有答案的问题。</p></article>
+          <article class="creative-card"><div class="mini">OBSERVATIONS / 观察</div><h3>记录尚未理解的事</h3><p>梦境日志、灵感片段与日常观察。保留原始记录，也保留不确定性。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-mark"><span>BR.</span></div>
+        <div>
+          <div class="section-kicker">About the author</div>
+          <h2 class="section-title">你好，我是大米。</h2>
+          <div class="about-copy">
+            <p>一个在技术、音乐与思想之间来回穿梭的人。</p>
+            <p>我写代码，也写音乐；喜欢阅读，也喜欢追问那些没有标准答案的问题。对我而言，理性与想象并不冲突，严谨的观察和开放的好奇心可以同时存在。</p>
+            <p><strong>BRIGHTRICE</strong> 是一个持续生长的个人空间，记录我对意识、智能、音乐与宇宙的探索。这里不急于给出结论，更愿意认真对待每一个问题。</p>
+          </div>
+          <div class="about-links"><a href="mailto:hello@brightricesz.com">联系我 ↗</a><a href="#research">探索研究方向 ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© 2026 BRIGHTRICE · A PERSONAL RESEARCH SPACE</span><span>在未知中，保持好奇。</span></div>
+  </footer>
 </body>
 </html>
