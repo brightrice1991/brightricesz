@@ -1,0 +1,12 @@
+baseURL = 'https://brightricesz.com/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+title = '大米 · 个人研究与创作空间'
+
+hasCJKLanguage = true
+enableRobotsTXT = true
+
+[params]
+  author = '大米'
+  description = '一个关于技术、音乐、知识与思考的个人空间。'
+  keywords = ['大米', '技术', '人工智能', '音乐', '紫微斗数', '知识库']
