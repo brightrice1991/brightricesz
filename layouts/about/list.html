@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 — BRIGHTRICE</title>
+  <meta name="description" content="{{ .Params.lead }}">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <div class="eyebrow">{{ .Params.kicker }}</div>
+        <h1>{{ .Title }}</h1>
+        <div class="crumb"><a href="/">首页</a>　/　关于</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-mark"><span>BR.</span></div>
+        <div>
+          <div class="section-kicker">About the author</div>
+          <h2 class="section-title">{{ .Title }}</h2>
+          <div class="about-copy">
+            <p>{{ .Params.lead }}</p>
+            {{ range .Params.paragraphs }}<p>{{ . }}</p>{{ end }}
+          </div>
+          <div class="about-links">
+            <a href="mailto:hello@brightricesz.com">联系我 ↗</a>
+            <a href="/research/">探索研究方向 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

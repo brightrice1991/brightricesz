@@ -1,0 +1,22 @@
+---
+title: "研究方向"
+kicker: "Fields of exploration"
+lead: "不是学科的边界，而是几扇观察世界的窗口。它们彼此独立，也可能在某个问题上相遇。"
+cards:
+  - no: "01 / MIND"
+    symbol: "◌"
+    title: "意识与认知"
+    desc: "意识、无意识、记忆、梦境，以及我们如何经验这个世界。"
+  - no: "02 / EASTERN THOUGHT"
+    symbol: "☯"
+    title: "东方思想与象数"
+    desc: "易学、八字、紫微斗数与荣格思想，作为理解经验的不同模型。"
+  - no: "03 / INTELLIGENCE"
+    symbol: "⌘"
+    title: "人工智能"
+    desc: "从算法与涌现，到人机协作，观察智能本身正在打开的未知。"
+  - no: "04 / SOUND"
+    symbol: "〰"
+    title: "音乐与振动"
+    desc: "声音、频率、和声与情绪。用音乐感受那些难以言说的结构。"
+---

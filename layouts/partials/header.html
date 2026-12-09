@@ -1,0 +1,11 @@
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">BRIGHTRICE<small>A PERSONAL RESEARCH SPACE</small></a>
+    <nav class="navlinks" aria-label="主导航">
+      <a href="/research/" {{ if eq .Page.Section "research" }}class="active"{{ end }}>研究方向</a>
+      <a href="/now/" {{ if eq .Page.Section "now" }}class="active"{{ end }}>正在探索</a>
+      <a href="/creation/" {{ if eq .Page.Section "creation" }}class="active"{{ end }}>创作</a>
+      <a href="/about/" {{ if eq .Page.Section "about" }}class="active"{{ end }}>关于</a>
+    </nav>
+  </div>
+</header>

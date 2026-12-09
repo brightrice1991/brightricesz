@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} — BRIGHTRICE</title>
+  <meta name="description" content="{{ .Params.lead }}">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <div class="eyebrow">{{ .Params.kicker }}</div>
+        <h1>{{ .Title }}</h1>
+        <div class="crumb"><a href="/">首页</a>　/　{{ .Title }}</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="detail-note">{{ .Params.lead }}</p>
+        <div class="topic-list">
+          {{ range .Params.topics }}
+          <article class="topic">
+            <small>{{ .label }}</small>
+            <div><h3>{{ .title }}</h3><p>{{ .desc }}</p></div>
+          </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>
