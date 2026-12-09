@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: brightrice1991/brightricesz
+  branch: main
+  base_url: https://brightricesz.com
+  auth_endpoint: oauth/auth
+  app_id: Ov23li5nr4YWd5lLxQ9t
+
+media_folder: "static/images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "页面"
+    files:
+      - file: "content/_index.md"
+        label: "首页"
+        name: "home"
+        fields:
+          - { label: "标题", name: "title", widget: "string" }
+          - { label: "正文", name: "body", widget: "markdown" }
+      - file: "content/about/_index.md"
+        label: "关于"
+        name: "about"
+        fields:
+          - { label: "标题", name: "title", widget: "string" }
+          - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "knowledge"
+    label: "知识库"
+    folder: "content/knowledge"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "日期", name: "date", widget: "datetime" }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "projects"
+    label: "项目"
+    folder: "content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "日期", name: "date", widget: "datetime" }
+      - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "music"
+    label: "音乐"
+    folder: "content/music"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "日期", name: "date", widget: "datetime" }
+      - { label: "正文", name: "body", widget: "markdown" }
