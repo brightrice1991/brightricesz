@@ -13,18 +13,48 @@ collections:
   - name: "pages"
     label: "页面"
     files:
-      - file: "content/_index.md"
-        label: "首页"
-        name: "home"
+      - file: "content/research/_index.md"
+        label: "研究方向"
+        name: "research"
         fields:
           - { label: "标题", name: "title", widget: "string" }
-          - { label: "正文", name: "body", widget: "markdown" }
+          - { label: "英文眉标", name: "kicker", widget: "string" }
+          - { label: "导语", name: "lead", widget: "text" }
+          - label: "方向卡片", name: "cards", widget: "list", fields:
+              - { label: "编号", name: "no", widget: "string" }
+              - { label: "符号", name: "symbol", widget: "string" }
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "描述", name: "desc", widget: "text" }
+      - file: "content/now/_index.md"
+        label: "正在探索"
+        name: "now"
+        fields:
+          - { label: "标题", name: "title", widget: "string" }
+          - { label: "英文眉标", name: "kicker", widget: "string" }
+          - { label: "导语", name: "lead", widget: "text" }
+          - label: "探索条目", name: "topics", widget: "list", fields:
+              - { label: "分类", name: "label", widget: "string" }
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "描述", name: "desc", widget: "text" }
+      - file: "content/creation/_index.md"
+        label: "创作"
+        name: "creation"
+        fields:
+          - { label: "标题", name: "title", widget: "string" }
+          - { label: "英文眉标", name: "kicker", widget: "string" }
+          - { label: "导语", name: "lead", widget: "text" }
+          - label: "创作卡片", name: "cards", widget: "list", fields:
+              - { label: "分类", name: "mini", widget: "string" }
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "描述", name: "desc", widget: "text" }
       - file: "content/about/_index.md"
         label: "关于"
         name: "about"
         fields:
           - { label: "标题", name: "title", widget: "string" }
-          - { label: "正文", name: "body", widget: "markdown" }
+          - { label: "英文眉标", name: "kicker", widget: "string" }
+          - { label: "导语", name: "lead", widget: "text" }
+          - label: "段落", name: "paragraphs", widget: "list", field: { label: "段落", name: "text", widget: "text" }
 
   - name: "knowledge"
     label: "知识库"
